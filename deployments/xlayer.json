@@ -1,0 +1,16 @@
+{
+  "chainId": 196,
+  "processor": "0x73153e5fd2Acac604D49d6ca9fea27b750718F22",
+  "circuitId": "34",
+  "tapeoutTx": "0x38c3d824f066770d2c96415a860353b69ac8b6d00bd94d743aaee1fb17687d62",
+  "gates": 146,
+  "vault": "0x80b4CE03a73CCa61b0FFb4Cbb1814F2ADe81d1e7",
+  "treasury": "0x80b52aB63320cbcAC52F6B387c6DD0E7A9205e38",
+  "setupFee": "100000000000000",
+  "tokens": {
+    "dUSDT": { "address": "0x5Dccb6C4FE7299b1169b0b6781559422d10bf70d", "id": 1, "decimals": 6 },
+    "dOKB": { "address": "0xa346DeF8122aC26122A2e1954E015D2fb8cbdf80", "id": 2, "decimals": 18 },
+    "dSCAM": { "address": "0x1de87EC59cA5f54d9598C844e5155536d7947cBc", "id": 3, "decimals": 18 }
+  },
+  "deployBlock": "77907467"
+}

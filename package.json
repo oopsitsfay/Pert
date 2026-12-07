@@ -1,0 +1,22 @@
+{
+  "name": "pert",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Circuit-gated intent firewall for AI agents on X Layer (TapeOut)",
+  "type": "commonjs",
+  "scripts": {
+    "circuit:build": "node circuit/build.js",
+    "circuit:test": "node circuit/test.js",
+    "circuit:verify": "node circuit/verify-onchain.js",
+    "contracts:build": "cd contracts && forge build",
+    "contracts:test": "cd contracts && forge test",
+    "tapeout": "node scripts/tapeout.js",
+    "deploy": "node scripts/deploy.js",
+    "setup-user": "node bots/setup-user.js",
+    "demo": "node bots/demo.js",
+    "web": "node scripts/serve.js"
+  },
+  "dependencies": {
+    "viem": "^2.21.0"
+  }
+}

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pert: hard spending limits for AI agents on X Layer</title>
+<meta name="description" content="A spending firewall for AI agents and trading bots. Your rules are enforced by a TapeOut NAND circuit on X Layer.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0a'/%3E%3Cpath d='M20.6 11.6A8 8 0 1 1 11.4 11.6' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M16 4.2v5.6' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<nav class="nav">
+  <a class="logo" href="#top" aria-label="Pert home">
+    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0a0a0a"/><path d="M20.6 11.6A8 8 0 1 1 11.4 11.6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M16 4.2v5.6" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>
+    <span>PERT</span>
+  </a>
+  <div class="links">
+    <a href="#how">How it works</a>
+    <a href="#console">Console</a>
+    <a href="#circuit">Circuit</a>
+    <a href="#verify">Verify</a>
+  </div>
+  <div class="nav-right">
+    <span id="mode" class="pill">Simulation</span>
+    <button id="connect" class="btn btn-line">Connect wallet</button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="dot"></span> <span id="hero-mode">Live on X Layer</span> · TapeOut circuit <b id="hero-cid">#–</b></p>
+    <h1>A circuit-gated <span class="outline">intent firewall</span> for AI agents.</h1>
+    <p class="lede">When a solver offers to execute a swap for your agent, Pert runs the proposed trade through a TapeOut logic circuit on X Layer. The trade settles only if the circuit outputs 1: price within your slippage, token on your allowlist, spend under your daily cap. Nobody can change the rules, not even us.</p>
+    <p class="tagline">Your agent has the keys. <b>Not the power.</b></p>
+    <div class="cta">
+      <a href="#console" class="btn btn-solid">Open the console</a>
+      <a href="#verify" class="btn btn-line">Verify on-chain ↗</a>
+    </div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="shield">
+      <div class="shield-grid" id="hero-grid"></div>
+      <div class="shield-label"><b>ALLOW</b><span>A ∧ B ∧ C</span></div>
+    </div>
+    <p class="art-cap">Live view of the guard circuit: each square is a NAND gate. It says ALLOW only when every check passes.</p>
+  </div>
+  <dl class="stats">
+    <div><dt>NAND gates</dt><dd id="stat-gates">146</dd></div>
+    <div><dt>Checks per trade</dt><dd>4</dd></div>
+    <div><dt>Circuit inputs</dt><dd>52 bits</dd></div>
+    <div><dt>Trust required</dt><dd>0</dd></div>
+  </dl>
+</header>
+
+<p class="ticker" aria-hidden="true"><span>HACKATHON PROTOTYPE · NOT AUDITED · DEMO TOKENS ONLY · dUSDT · dOKB · dSCAM HAVE NO VALUE · HACKATHON PROTOTYPE · NOT AUDITED · DEMO TOKENS ONLY · dUSDT · dOKB · dSCAM HAVE NO VALUE ·&nbsp;</span></p>
+
+<section class="section" id="how">
+  <div class="section-head">
+    <p class="kicker">01 / How it works</p>
+    <h2>Four checks between the agent and your money.</h2>
+  </div>
+  <div class="checks">
+    <article class="check-card notch">
+      <span class="idx">A</span><h3>Minimum output</h3>
+      <p>A solver can't underpay you. Bad price, hidden slippage or skimming: blocked.</p>
+      <small>Enforced by circuit</small>
+    </article>
+    <article class="check-card notch">
+      <span class="idx">B</span><h3>Daily spend cap</h3>
+      <p>A rogue or hacked agent can't drain the wallet, in one trade or a hundred small ones.</p>
+      <small>Enforced by circuit</small>
+    </article>
+    <article class="check-card notch">
+      <span class="idx">C</span><h3>Token allowlist</h3>
+      <p>The agent can only buy tokens you approved. Scam tokens never settle.</p>
+      <small>Enforced by circuit</small>
+    </article>
+    <article class="check-card notch dashed">
+      <span class="idx">D</span><h3>Expiry</h3>
+      <p>Old intents can't be filled later at a stale price.</p>
+      <small>Enforced by contract</small>
+    </article>
+  </div>
+  <ol class="flow">
+    <li><b>You</b> deposit and save rules in the vault.</li>
+    <li><b>Your agent</b> posts an intent: sell X, want at least Y, before T.</li>
+    <li><b>A solver</b> offers a fill. The vault calls the circuit with your stored rules.</li>
+    <li><b>ALLOW</b> settles. <b>BLOCK</b> moves nothing and records the reason on-chain.</li>
+  </ol>
+</section>
+
+<section class="section console" id="console">
+  <div class="section-head">
+    <p class="kicker">02 / Console</p>
+    <h2>Try to break your own rules.</h2>
+    <p class="sub" id="gate-src">The circuit runs in your browser from the exact netlist bytes that were taped out.</p>
+  </div>
+
+  <div class="bento">
+    <!-- Rules -->
+    <div class="tile tile-rules notch" id="rules">
+      <header class="tile-head"><span class="step">1</span><h3>Your rules</h3></header>
+      <p class="hint">Stored in the vault. The agent and solvers can never change them.</p>
+      <div class="group">
+        <span class="label">Tokens the agent may buy</span>
+        <div class="toggles">
+          <label class="toggle"><input type="checkbox" id="allow-dOKB" checked><span>dOKB</span><em>id 2</em></label>
+          <label class="toggle"><input type="checkbox" id="allow-dSCAM"><span>dSCAM</span><em>id 3 · scam</em></label>
+        </div>
+      </div>
+      <label class="field"><span class="label">Daily cap · dUSDT</span>
+        <input type="number" id="cap" value="500" min="10" max="2540" step="10">
+        <small><span id="cap-units">50</span> spend units of 10 dUSDT · max 254</small>
+      </label>
+      <label class="field"><span class="label">Slippage the agent may accept · %</span>
+        <input type="number" id="slip" value="1" min="0" max="20" step="0.5">
+        <small>below the fair price of 1 dOKB = 50 dUSDT</small>
+      </label>
+      <label class="field"><span class="label">Agent address</span>
+        <input type="text" id="agent" placeholder="0x… defaults to your wallet" spellcheck="false">
+      </label>
+      <button id="save" class="btn btn-solid wide">Save rules</button>
+      <p class="note" id="rules-note"></p>
+      <div class="meters">
+        <div><span class="label">Spent today</span><b id="spent">0 / 50 units</b><i class="bar"><i id="spent-bar"></i></i></div>
+        <div><span class="label">Vault balance</span><b id="balance">1000 dUSDT</b></div>
+      </div>
+    </div>
+
+    <!-- Scenarios -->
+    <div class="tile tile-sim notch" id="simulate">
+      <header class="tile-head"><span class="step">2</span><h3>Run a scenario</h3></header>
+      <p class="hint">The agent posts an intent. A solver offers a fill.</p>
+      <div class="scenarios">
+        <button data-s="honest" class="sc"><span class="sc-k">01</span><span class="sc-t">Honest solver<small>100 dUSDT → dOKB at a fair price</small></span><span class="sc-e">expect ALLOW</span></button>
+        <button data-s="shady" class="sc"><span class="sc-k">02</span><span class="sc-t">Shady solver<small>pays 2% under your minimum</small></span><span class="sc-e">expect BLOCK</span></button>
+        <button data-s="scam" class="sc"><span class="sc-k">03</span><span class="sc-t">Rogue agent: scam token<small>tries to buy dSCAM</small></span><span class="sc-e">expect BLOCK</span></button>
+        <button data-s="overcap" class="sc"><span class="sc-k">04</span><span class="sc-t">Rogue agent: overspend<small>sells 600 dUSDT in one go</small></span><span class="sc-e">expect BLOCK</span></button>
+        <button data-s="expired" class="sc"><span class="sc-k">05</span><span class="sc-t">Expired intent<small>filled after its deadline</small></span><span class="sc-e">expect BLOCK</span></button>
+      </div>
+      <label class="toggle live-only"><input type="checkbox" id="send-tx"><span>Send real transactions</span><em>your wallet acts as agent and solver</em></label>
+      <button id="demo-setup" class="btn btn-line wide live-only">One-time demo setup · mint, deposit, approve</button>
+      <button id="reset" class="btn btn-line wide sim-only">Reset simulation</button>
+    </div>
+
+    <!-- Gate -->
+    <div class="tile tile-gate notch" id="gate">
+      <header class="tile-head"><span class="step">3</span><h3>The gate</h3></header>
+      <div class="verdict" id="verdict">
+        <div class="v-bit"><span>ALLOW</span><b id="allow-bit">–</b></div>
+        <p id="verdict-text">Run a scenario</p>
+      </div>
+      <div class="lights">
+        <div class="light" id="l-output"><i></i><b>Output</b><small>offer ≥ minimum</small></div>
+        <div class="light" id="l-cap"><i></i><b>Cap</b><small>spend ≤ cap</small></div>
+        <div class="light" id="l-token"><i></i><b>Token</b><small>on allowlist</small></div>
+        <div class="light dashed" id="l-expiry"><i></i><b>Expiry</b><small>checked by contract</small></div>
+      </div>
+      <div class="io">
+        <div><span class="label">Circuit input · 7 bytes</span><code id="in-hex">–</code></div>
+        <div><span class="label">Decoded fields</span><code id="in-fields">–</code></div>
+        <div><span class="label">Output bits · ALLOW, FAIL_OUTPUT, FAIL_CAP, FAIL_TOKEN</span><code id="out-bits" class="big">––––</code></div>
+      </div>
+      <p class="link" id="tx-link"></p>
+    </div>
+
+    <!-- Feed -->
+    <div class="tile tile-feed notch">
+      <header class="tile-head"><span class="step">4</span><h3>Ledger</h3><span class="live-dot live-only">watching the vault</span></header>
+      <ol id="feed" class="feed"><li class="empty">No trades yet. Run a scenario.</li></ol>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="circuit">
+  <div class="section-head">
+    <p class="kicker">03 / The circuit</p>
+    <h2>146 NAND gates. Every one of them, live.</h2>
+    <p class="sub">Each square is one gate in the taped-out netlist; lit means its output is 1. Run a scenario and watch the signal ripple from your rules to the verdict.</p>
+  </div>
+  <div class="chip notch">
+    <div class="chip-col">
+      <span class="label">Inputs · 52</span>
+      <div class="cells inputs" id="cells-in"></div>
+      <dl class="legend">
+        <div><dt>0–7</dt><dd>offered output, scaled</dd></div>
+        <div><dt>8–15</dt><dd>minimum = 200</dd></div>
+        <div><dt>16–23</dt><dd>spent today after this trade</dd></div>
+        <div><dt>24–31</dt><dd>daily cap</dd></div>
+        <div><dt>32–35</dt><dd>token id</dd></div>
+        <div><dt>36–51</dt><dd>allow mask</dd></div>
+      </dl>
+    </div>
+    <div class="chip-col grow">
+      <span class="label">Gates · <span id="gate-count">146</span></span>
+      <div class="cells gates" id="cells-gates"></div>
+    </div>
+    <div class="chip-col">
+      <span class="label">Outputs · 4</span>
+      <div class="outs" id="cells-out">
+        <div><i></i><span>ALLOW</span></div>
+        <div><i></i><span>FAIL_OUTPUT</span></div>
+        <div><i></i><span>FAIL_CAP</span></div>
+        <div><i></i><span>FAIL_TOKEN</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="verify">
+  <div class="section-head">
+    <p class="kicker">04 / Verify</p>
+    <h2>Don't trust us. Check the chain.</h2>
+  </div>
+  <div class="verify-grid">
+    <div class="addr notch"><span class="label">TapeOut processor</span><code id="proc">–</code><div class="addr-actions" data-for="proc"></div></div>
+    <div class="addr notch"><span class="label">Circuit ID</span><code id="cid">–</code><div class="addr-actions"></div></div>
+    <div class="addr notch"><span class="label">GuardVault</span><code id="vault">–</code><div class="addr-actions" data-for="vault"></div></div>
+  </div>
+  <pre class="cmd notch"><code id="verify-cmd"># the circuit on-chain: 52 inputs, 4 outputs, 146 NAND gates
+cast call &lt;processor&gt; "circuitInfo(uint256)(uint256,uint256,uint256,uint256)" &lt;id&gt; --rpc-url https://rpc.xlayer.tech
+
+# the vault calls exactly that circuit
+cast call &lt;vault&gt; "circuitId()(uint256)" --rpc-url https://rpc.xlayer.tech</code></pre>
+</section>
+
+<footer class="foot">
+  <div class="foot-big">PERT</div>
+  <div class="foot-row">
+    <span>Built for TapeOut Accelerate on X Layer · MIT</span>
+    <a href="https://github.com/oopsitsfay/Pert" target="_blank" rel="noopener">Source ↗</a>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
